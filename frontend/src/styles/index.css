@@ -2,6 +2,30 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --rv-bg: #0b0f14;
+  --rv-surface: #121821;
+  --rv-surface-elevated: #18212d;
+  --rv-border: #263242;
+  --rv-text: #f5f3ee;
+  --rv-muted: #94a3b8;
+  --rv-accent: #0891b2;
+  --rv-accent-bright: #22d3ee;
+  --rv-amber: #d97706;
+}
+
 body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Noto Sans Devanagari', 'Noto Sans Telugu', sans-serif;
+  background-color: var(--rv-bg);
+  color: var(--rv-text);
+  font-family: 'Inter', 'Noto Sans', -apple-system, BlinkMacSystemFont, 'Noto Sans Devanagari', 'Noto Sans Telugu', sans-serif;
+}
+
+@keyframes rv-wave {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+
+.rv-wave-bar {
+  animation: rv-wave 0.9s ease-in-out infinite;
+  transform-origin: center;
 }
