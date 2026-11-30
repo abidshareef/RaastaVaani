@@ -5,22 +5,13 @@
   <title>RaastaVaani — Round 2 Pitch Deck</title>
   <style>
     :root {
-      --ink-dark: #0b0f14;
-      --surface-dark: #131a24;
-      --border-dark: #263242;
-      --paper: #f6f4ef;
-      --paper-surface: #ece8df;
-      --border-light: #d1cbc0;
-      --text-on-dark: #f5f3ee;
-      --muted-on-dark: #9fb0c3;
-      --text-on-light: #111820;
-      --muted-on-light: #475569;
-      --teal-dark: #0e7490;
-      --teal-bright: #22d3ee;
-      --amber-dark: #b45309;
-      --amber-bright: #f59e0b;
-      --emerald-dark: #047857;
-      --emerald-bright: #34d399;
+      --bg: #ffffff;
+      --ink: #111111;
+      --ink-soft: #2d2d2d;
+      --muted: #525252;
+      --rule: #d4d4d4;
+      --rule-strong: #111111;
+      --tint: #f5f5f5;
     }
 
     @page {
@@ -33,227 +24,300 @@
     html, body {
       margin: 0;
       padding: 0;
-      font-family: 'Noto Sans', 'DejaVu Sans', 'Noto Sans Devanagari', 'Noto Sans Telugu', sans-serif;
-      font-size: 11pt;
-      line-height: 1.45;
-      background: transparent;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Times New Roman', 'Liberation Serif', 'Nimbus Roman', 'Noto Serif Devanagari', 'Noto Serif Telugu', Georgia, serif;
+      font-size: 11.5pt;
+      line-height: 1.48;
     }
 
     .slide {
       position: relative;
       width: 279.4mm;
       height: 215.9mm;
-      padding: 13mm 16mm 11mm 16mm;
+      padding: 14mm 17mm 12mm 17mm;
+      background: var(--bg);
+      color: var(--ink);
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
-      gap: 14px;
+      gap: 13px;
       page-break-after: always;
       break-after: page;
       overflow: hidden;
     }
     .slide:last-child { page-break-after: auto; break-after: auto; }
 
-    .s-dark { background: var(--ink-dark); color: var(--text-on-dark); }
-    .s-light { background: var(--paper); color: var(--text-on-light); }
-
     .topbar {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      padding-bottom: 8px;
-      font-size: 9.5pt;
+      align-items: baseline;
+      border-bottom: 1.5pt solid var(--rule-strong);
+      padding-bottom: 6px;
+      font-size: 10pt;
       font-weight: 700;
-      letter-spacing: 0.09em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
+      color: var(--ink);
     }
-    .s-dark .topbar { border-bottom: 1px solid var(--border-dark); color: var(--muted-on-dark); }
-    .s-light .topbar { border-bottom: 1px solid var(--border-light); color: var(--muted-on-light); }
-    .topbar .brand { color: var(--teal-bright); }
-    .s-light .topbar .brand { color: var(--teal-dark); }
+    .topbar .sec-meta {
+      font-weight: 400;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
 
-    h1 { font-size: 36pt; font-weight: 800; line-height: 1.12; margin: 0; letter-spacing: -0.02em; }
-    h2 { font-size: 22pt; font-weight: 800; line-height: 1.18; margin: 0; letter-spacing: -0.015em; }
-    h3 { font-size: 12pt; font-weight: 800; margin: 0 0 6px 0; text-transform: uppercase; letter-spacing: 0.04em; }
-    .s-dark h3 { color: var(--teal-bright); }
-    .s-light h3 { color: var(--teal-dark); }
-    p { margin: 0; }
+    /* Distinct typographic hierarchy for Headings, Sub-headings, and Sentences */
+    h1 {
+      font-size: 36pt;
+      font-weight: 700;
+      line-height: 1.12;
+      margin: 0;
+      color: var(--ink);
+    }
+    h2 {
+      font-size: 21.5pt;
+      font-weight: 700;
+      line-height: 1.2;
+      margin: 0;
+      color: var(--ink);
+    }
+    h3 {
+      font-size: 13.5pt;
+      font-weight: 700;
+      line-height: 1.25;
+      margin: 0 0 6px 0;
+      color: var(--ink);
+      border-bottom: 0.75pt solid var(--rule);
+      padding-bottom: 3px;
+    }
+    .subtitle {
+      font-size: 14.5pt;
+      font-style: italic;
+      line-height: 1.42;
+      color: var(--ink-soft);
+      margin: 0;
+    }
+    p {
+      font-size: 11.5pt;
+      line-height: 1.48;
+      margin: 0;
+      color: var(--ink-soft);
+    }
 
-    .lead { font-size: 13.5pt; line-height: 1.45; }
-    .s-dark .lead { color: var(--muted-on-dark); }
-    .s-light .lead { color: var(--muted-on-light); }
+    ul, ol { margin: 0; padding-left: 19px; }
+    li {
+      font-size: 11.5pt;
+      line-height: 1.46;
+      margin-bottom: 6px;
+      color: var(--ink-soft);
+    }
+
+    .col-2-eq { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: start; }
+    .col-2-asym { display: grid; grid-template-columns: 1.22fr 1fr; gap: 24px; align-items: start; }
+    .col-3-eq { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: start; }
 
     .rule-grid-4 {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 0;
-      border-top: 1px solid var(--border-dark);
-      border-bottom: 1px solid var(--border-dark);
+      border-top: 1pt solid var(--rule-strong);
+      border-bottom: 1pt solid var(--rule-strong);
     }
-    .s-light .rule-grid-4 { border-color: var(--border-light); }
     .rule-cell {
-      padding: 14px 16px 14px 0;
-      border-right: 1px solid var(--border-dark);
-      padding-left: 16px;
+      padding: 12px 14px;
+      border-right: 0.75pt solid var(--rule);
     }
-    .s-light .rule-cell { border-right-color: var(--border-light); }
     .rule-cell:first-child { padding-left: 0; }
     .rule-cell:last-child { border-right: none; padding-right: 0; }
 
-    .col-2-asym { display: grid; grid-template-columns: 1.25fr 1fr; gap: 26px; align-items: start; }
-    .col-2-eq { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
-    .col-3-eq { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: start; }
+    .big-stat {
+      font-size: 26pt;
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--ink);
+    }
+    .stat-cap {
+      font-size: 10pt;
+      line-height: 1.35;
+      color: var(--muted);
+      margin-top: 4px;
+    }
 
-    .big-stat { font-size: 28pt; font-weight: 800; line-height: 1.05; }
-    .s-light .big-stat { color: var(--teal-dark); }
-    .s-dark .big-stat { color: var(--teal-bright); }
-    .stat-cap { font-size: 10pt; margin-top: 4px; color: var(--muted-on-light); }
+    .team-box {
+      border-top: 1pt solid var(--rule-strong);
+      border-bottom: 1pt solid var(--rule);
+      background: var(--tint);
+      padding: 12px 16px;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 18px;
+    }
+    .team-lbl {
+      font-size: 9.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+    .team-val {
+      font-size: 12pt;
+      font-weight: 700;
+      color: var(--ink);
+    }
 
-    .notice-amber {
-      border-left: 4px solid var(--amber-bright);
-      background: #1f190e;
-      padding: 11px 14px;
+    .notice-box {
+      border: 0.75pt solid var(--rule-strong);
+      border-left: 3.5pt solid var(--rule-strong);
+      background: var(--tint);
+      padding: 10px 14px;
       font-size: 10.5pt;
-      color: #fde68a;
-    }
-    .s-light .notice-amber {
-      background: #fef3c7;
-      border-left-color: var(--amber-dark);
-      color: #78350f;
+      color: var(--ink);
     }
 
-    ul { margin: 0; padding-left: 18px; }
-    li { margin-bottom: 7px; font-size: 11pt; }
-
-    table { width: 100%; border-collapse: collapse; font-size: 10.2pt; }
+    table { width: 100%; border-collapse: collapse; font-size: 10.5pt; }
     th {
       text-align: left;
-      padding: 9px 10px;
-      font-weight: 800;
-      font-size: 9.5pt;
+      padding: 8px 10px;
+      font-weight: 700;
+      font-size: 10pt;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
+      background: var(--tint);
+      color: var(--ink);
+      border-top: 1.2pt solid var(--rule-strong);
+      border-bottom: 1.2pt solid var(--rule-strong);
     }
-    .s-light th { border-bottom: 2px solid var(--ink-dark); color: var(--ink-dark); background: var(--paper-surface); }
-    .s-dark th { border-bottom: 2px solid var(--teal-bright); color: var(--text-on-dark); background: var(--surface-dark); }
-    td { padding: 8.5px 10px; vertical-align: top; }
-    .s-light td { border-bottom: 1px solid var(--border-light); }
-    .s-dark td { border-bottom: 1px solid var(--border-dark); }
+    td {
+      padding: 8px 10px;
+      border-bottom: 0.75pt solid var(--rule);
+      vertical-align: top;
+      color: var(--ink-soft);
+    }
 
-    .shot-box {
-      border: 1px solid var(--border-dark);
-      background: var(--surface-dark);
-      padding: 6px;
+    .shot-frame {
+      border: 0.75pt solid var(--rule-strong);
+      background: #ffffff;
+      padding: 5px;
     }
-    .shot-box img { width: 100%; height: auto; display: block; }
-    .shot-cap { font-size: 9pt; color: var(--muted-on-dark); margin-top: 5px; font-weight: 600; }
+    .shot-frame img { width: 100%; height: auto; display: block; }
+    .shot-cap {
+      font-size: 9.5pt;
+      font-style: italic;
+      color: var(--muted);
+      margin-top: 5px;
+    }
 
     .foot {
       margin-top: auto;
-      padding-top: 7px;
-      font-size: 9pt;
+      border-top: 0.75pt solid var(--rule);
+      padding-top: 6px;
+      font-size: 9.5pt;
+      color: var(--muted);
       display: flex;
       justify-content: space-between;
       gap: 16px;
     }
-    .s-dark .foot { border-top: 1px solid var(--border-dark); color: var(--muted-on-dark); }
-    .s-light .foot { border-top: 1px solid var(--border-light); color: var(--muted-on-light); }
-    .s-dark .foot a { color: var(--teal-bright); text-decoration: underline; }
-    .s-light .foot a { color: var(--teal-dark); text-decoration: underline; }
-
-    code { font-family: 'DejaVu Sans Mono', monospace; font-size: 9.5pt; }
+    .foot a { color: var(--ink); text-decoration: underline; }
+    code {
+      font-family: 'Times New Roman', 'Liberation Serif', serif;
+      font-style: italic;
+      font-weight: 700;
+    }
   </style>
 </head>
 <body data-page-fill="natural">
 
-  <!-- SLIDE 1: MINIMAL CINEMATIC PRODUCT INTRODUCTION (DARK) -->
-  <section class="slide s-dark">
+  <!-- SLIDE 1: TITLE + TEAM DETAILS -->
+  <section class="slide">
     <div class="topbar">
-      <span class="brand">RAASTAVAANI</span>
-      <span>ROUND 2 PROTOTYPE · LIVELIHOODS &amp; SMALL BUSINESS · 01 / 12</span>
+      <span>RAASTAVAANI</span>
+      <span class="sec-meta">Round 2 Prototype · Livelihoods &amp; Small Business · Slide 01 / 12</span>
     </div>
-    <div style="flex:1; display:flex; flex-direction:column; justify-content:center; gap:20px;">
-      <p style="font-size:10.5pt; font-weight:700; letter-spacing:0.12em; color:var(--teal-bright); text-transform:uppercase;">
+    <div style="flex:1; display:flex; flex-direction:column; justify-content:center; gap:18px;">
+      <p style="font-size:10.5pt; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:var(--muted);">
         Multilingual Voice-First Logistics Workflow Assistant
       </p>
-      <h1 style="font-size:40pt; max-width:92%;">Speak the problem.<br>RaastaVaani handles the workflow.</h1>
-      <p class="lead" style="max-width:76%;">
-        Built for India's independent truck drivers and small fleet operators. One voice conversation converts a highway breakdown into structured, validated, human-confirmed actions.
+      <h1>Speak the problem.<br>RaastaVaani handles the workflow.</h1>
+      <p class="subtitle" style="max-width:82%;">
+        A multilingual voice-first logistics assistant for India's independent truck drivers—converting spoken vehicle breakdown reports into structured, validated, and human-approved digital actions.
       </p>
-      <svg viewBox="0 0 920 26" width="100%" height="24" style="margin:4px 0;">
-        <line x1="0" y1="13" x2="920" y2="13" stroke="#263242" stroke-width="2"/>
-        <line x1="0" y1="13" x2="360" y2="13" stroke="#22d3ee" stroke-width="3"/>
-        <circle cx="0" cy="13" r="5" fill="#22d3ee"/>
-        <circle cx="180" cy="13" r="5" fill="#22d3ee"/>
-        <circle cx="360" cy="13" r="6" fill="#f59e0b"/>
-        <circle cx="640" cy="13" r="4" fill="#475569"/>
-        <circle cx="915" cy="13" r="4" fill="#475569"/>
-      </svg>
+
+      <div class="team-box">
+        <div>
+          <div class="team-lbl">Team Name</div>
+          <div class="team-val">[Team Name]</div>
+        </div>
+        <div>
+          <div class="team-lbl">Team Members</div>
+          <div class="team-val">Mohd. Abidullah Shareef (Team Lead) · [Member 2] · [Member 3]</div>
+        </div>
+      </div>
+
       <div class="rule-grid-4">
         <div class="rule-cell">
-          <div style="font-size:10pt; color:var(--muted-on-dark); text-transform:uppercase;">Languages</div>
-          <div style="font-size:13pt; font-weight:800; margin-top:3px;">हिन्दी · తెలుగు · English</div>
+          <div class="team-lbl">Languages</div>
+          <div style="font-size:12pt; font-weight:700;">हिन्दी · తెలుగు · English</div>
         </div>
         <div class="rule-cell">
-          <div style="font-size:10pt; color:var(--muted-on-dark); text-transform:uppercase;">Focused Scope</div>
-          <div style="font-size:13pt; font-weight:800; margin-top:3px;">Vehicle Breakdown Flow</div>
+          <div class="team-lbl">Focused Scope</div>
+          <div style="font-size:12pt; font-weight:700;">Vehicle Breakdown Flow</div>
         </div>
         <div class="rule-cell">
-          <div style="font-size:10pt; color:var(--muted-on-dark); text-transform:uppercase;">Safety Model</div>
-          <div style="font-size:13pt; font-weight:800; margin-top:3px;">Human-Confirmed Gate</div>
+          <div class="team-lbl">Safety Architecture</div>
+          <div style="font-size:12pt; font-weight:700;">Human-Confirmed Gate</div>
         </div>
         <div class="rule-cell">
-          <div style="font-size:10pt; color:var(--muted-on-dark); text-transform:uppercase;">Execution Mode</div>
-          <div style="font-size:13pt; font-weight:800; color:var(--amber-bright); margin-top:3px;">Simulated GST Only</div>
+          <div class="team-lbl">Prototype Boundary</div>
+          <div style="font-size:12pt; font-weight:700;">Simulated GST Only</div>
         </div>
       </div>
     </div>
     <div class="foot">
-      <span>RaastaVaani Round 2 · Not connected to live GSTN</span>
+      <span>RaastaVaani Round 2 Submission · Not connected to live GSTN</span>
       <span>AI interprets · Rules validate · Driver confirms · Engine executes</span>
     </div>
   </section>
 
-  <!-- SLIDE 2: THE PROBLEM THROUGH A REAL OPERATIONAL JOURNEY (WARM OFF-WHITE) -->
-  <section class="slide s-light">
+  <!-- SLIDE 2: THE PROBLEM -->
+  <section class="slide">
     <div class="topbar">
-      <span class="brand">RAASTAVAANI</span>
-      <span>THE PROBLEM · OPERATIONAL REALITY · 02 / 12</span>
+      <span>RAASTAVAANI</span>
+      <span class="sec-meta">The Problem · Operational Reality · Slide 02 / 12</span>
     </div>
-    <h2>A routine highway breakdown becomes a financial crisis when digital workflows ignore the driver</h2>
-    <svg viewBox="0 0 960 115" width="100%" height="106">
-      <line x1="55" y1="36" x2="905" y2="36" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6,4"/>
-      <circle cx="80" cy="36" r="14" fill="#111820"/><text x="80" y="40" fill="#f6f4ef" font-size="11" font-weight="800" text-anchor="middle">1</text>
-      <text x="80" y="70" fill="#111820" font-size="11.5" font-weight="800" text-anchor="middle">11:30 PM on NH-44</text>
-      <text x="80" y="88" fill="#475569" font-size="10" text-anchor="middle">Tyre burst / axle fails</text>
+    <h2>A routine highway breakdown becomes a compliance crisis when digital workflows ignore the driver</h2>
+    <svg viewBox="0 0 960 108" width="100%" height="100" font-family="'Times New Roman', 'Liberation Serif', serif">
+      <line x1="65" y1="34" x2="895" y2="34" stroke="#111111" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <circle cx="90" cy="34" r="14" fill="#111111"/><text x="90" y="38" fill="#ffffff" font-size="11.5" font-weight="700" text-anchor="middle">1</text>
+      <text x="90" y="68" fill="#111111" font-size="12" font-weight="700" text-anchor="middle">11:30 PM on NH-44</text>
+      <text x="90" y="86" fill="#525252" font-size="10.5" text-anchor="middle">Tyre burst or axle fails</text>
 
-      <circle cx="340" cy="36" r="14" fill="#0e7490"/><text x="340" y="40" fill="#ffffff" font-size="11" font-weight="800" text-anchor="middle">2</text>
-      <text x="340" y="70" fill="#111820" font-size="11.5" font-weight="800" text-anchor="middle">Cargo Transshipment</text>
-      <text x="340" y="88" fill="#475569" font-size="10" text-anchor="middle">New truck needs Part-B update</text>
+      <circle cx="350" cy="34" r="14" fill="#ffffff" stroke="#111111" stroke-width="1.8"/><text x="350" y="38" fill="#111111" font-size="11.5" font-weight="700" text-anchor="middle">2</text>
+      <text x="350" y="68" fill="#111111" font-size="12" font-weight="700" text-anchor="middle">Cargo Transshipment</text>
+      <text x="350" y="86" fill="#525252" font-size="10.5" text-anchor="middle">Replacement truck needs Part-B</text>
 
-      <circle cx="620" cy="36" r="14" fill="#b45309"/><text x="620" y="40" fill="#ffffff" font-size="11" font-weight="800" text-anchor="middle">3</text>
-      <text x="620" y="70" fill="#111820" font-size="11.5" font-weight="800" text-anchor="middle">Portal Barrier</text>
-      <text x="620" y="88" fill="#475569" font-size="10" text-anchor="middle">English forms, clerk asleep</text>
+      <circle cx="615" cy="34" r="14" fill="#ffffff" stroke="#111111" stroke-width="1.8"/><text x="615" y="38" fill="#111111" font-size="11.5" font-weight="700" text-anchor="middle">3</text>
+      <text x="615" y="68" fill="#111111" font-size="12" font-weight="700" text-anchor="middle">Manual Portal Barrier</text>
+      <text x="615" y="86" fill="#525252" font-size="10.5" text-anchor="middle">English web forms; clerk asleep</text>
 
-      <circle cx="880" cy="36" r="14" fill="#991b1b"/><text x="880" y="40" fill="#ffffff" font-size="11" font-weight="800" text-anchor="middle">4</text>
-      <text x="880" y="70" fill="#991b1b" font-size="11.5" font-weight="800" text-anchor="middle">Check-Post Detention</text>
-      <text x="880" y="88" fill="#475569" font-size="10" text-anchor="middle">Sec. 129 penalty exposure</text>
+      <circle cx="870" cy="34" r="14" fill="#111111"/><text x="870" y="38" fill="#ffffff" font-size="11.5" font-weight="700" text-anchor="middle">4</text>
+      <text x="870" y="68" fill="#111111" font-size="12" font-weight="700" text-anchor="middle">Check-Post Detention</text>
+      <text x="870" y="86" fill="#525252" font-size="10.5" text-anchor="middle">Section 129 penalty exposure</text>
     </svg>
-    <div class="col-2-eq" style="border-top: 1px solid var(--border-light); padding-top: 14px;">
+    <div class="col-2-eq">
       <div>
         <h3>Why Existing Portals Fail the Driver</h3>
         <ul>
-          <li><strong>Hands-busy, night-time environment:</strong> Drivers operate on budget phones beside dark highways, not desks.</li>
-          <li><strong>Language &amp; form friction:</strong> Multi-screen English compliance portals require manual plate and 12-digit EWB entry.</li>
-          <li><strong>Zero tolerance for typos:</strong> A single misheard character during hurried phone calls causes check-post mismatches.</li>
+          <li><strong>Time-sensitive highway environment:</strong> Drivers operate on budget phones beside dark roads, not at desks.</li>
+          <li><strong>Language and form friction:</strong> Multi-screen English portals require manual entry of vehicle plates and 12-digit E-Way Bill numbers.</li>
+          <li><strong>Zero tolerance for typos:</strong> A single misheard character during hurried calls causes check-post mismatches.</li>
         </ul>
       </div>
       <div>
         <h3>Statutory Clock Under CGST Rules</h3>
         <ul>
-          <li><strong>CGST Rule 138(1):</strong> E-Way Bill mandatory for consignments exceeding ₹50,000.</li>
-          <li><strong>CGST Rule 138(10):</strong> 1 day validity per 200 km; extension allowed only within 8 hours before or after expiry.</li>
-          <li><strong>CGST Section 129:</strong> Transit contravention exposes goods and vehicle to detention and up to 200% tax penalty.</li>
+          <li><strong>CGST Rule 138(1):</strong> E-Way Bill is mandatory for consignments exceeding ₹50,000.</li>
+          <li><strong>CGST Rule 138(10):</strong> Validity is 1 day per 200 km; extensions are permitted only within 8 hours before or after expiry.</li>
+          <li><strong>CGST Section 129:</strong> Transit contravention exposes goods and vehicle to detention and up to a 200% tax penalty.</li>
         </ul>
       </div>
     </div>
@@ -263,13 +327,13 @@
     </div>
   </section>
 
-  <!-- SLIDE 3: USER ECOSYSTEM & MARKET STRUCTURE (WARM OFF-WHITE) -->
-  <section class="slide s-light">
+  <!-- SLIDE 3: WHO WE SERVE & MARKET STRUCTURE -->
+  <section class="slide">
     <div class="topbar">
-      <span class="brand">RAASTAVAANI</span>
-      <span>WHO WE SERVE &amp; MARKET STRUCTURE · 03 / 12</span>
+      <span>RAASTAVAANI</span>
+      <span class="sec-meta">Who We Serve &amp; Market Structure · Slide 03 / 12</span>
     </div>
-    <h2>India's freight economy runs on small, fragmented operators who carry the highest cost burden</h2>
+    <h2>India's freight economy runs on small, fragmented operators who bear the highest logistics cost</h2>
     <div class="rule-grid-4">
       <div class="rule-cell">
         <div class="big-stat">~70%</div>
@@ -277,7 +341,7 @@
       </div>
       <div class="rule-cell">
         <div class="big-stat">71%</div>
-        <div class="stat-cap">Trucks owned by 1–5 vehicle operators (WRI India, 2022)</div>
+        <div class="stat-cap">Commercial trucks owned by 1–5 vehicle operators (WRI India, 2022)</div>
       </div>
       <div class="rule-cell">
         <div class="big-stat">$170–175B</div>
@@ -288,283 +352,276 @@
         <div class="stat-cap">Logistics cost for small firms ≤₹5 Cr vs. 7.6% for large firms (DPIIT)</div>
       </div>
     </div>
-    <div class="col-2-asym" style="margin-top: 6px;">
+    <div class="col-2-asym">
       <div>
-        <h3>TAM → SAM → Initial Beachhead Methodology</h3>
+        <h3>TAM, SAM &amp; Initial Beachhead Methodology</h3>
         <table>
-          <thead><tr><th>Tier</th><th>Scope &amp; Definition</th></tr></thead>
+          <thead><tr><th>Tier</th><th>Definition &amp; Scope</th></tr></thead>
           <tbody>
-            <tr><td><strong>TAM</strong></td><td>~3.5M Indian truck operators moving 3.3 trillion ton-km/year across interstate and intra-state road freight.</td></tr>
-            <tr><td><strong>SAM</strong></td><td>Small fleet operators (1–5 trucks, ~71% of commercial fleet) handling GST-covered consignments &gt;₹50,000 without 24/7 dispatch desks.</td></tr>
-            <tr><td><strong>Initial Beachhead</strong></td><td><strong>50 small fleet owners (~150 trucks)</strong> in Hyderabad's Balanagar &amp; Auto Nagar hubs running the NH-44 corridor (pilot hypothesis).</td></tr>
+            <tr><td><strong>TAM</strong></td><td>~3.5 million Indian truck operators moving 3.3 trillion ton-km annually across road freight.</td></tr>
+            <tr><td><strong>SAM</strong></td><td>Small fleet operators (1–5 trucks, ~71% of fleet) transporting GST-covered loads &gt;₹50,000 without 24/7 dispatch desks.</td></tr>
+            <tr><td><strong>Initial Beachhead</strong></td><td><strong>50 small fleet owners (~150 trucks)</strong> in Hyderabad's Balanagar and Auto Nagar hubs along NH-44 (pilot target).</td></tr>
           </tbody>
         </table>
       </div>
       <div>
-        <h3>Why Voice Fits This Market</h3>
+        <h3>Why Voice-First Fits This Segment</h3>
         <ul>
-          <li><strong>Primary users:</strong> Independent drivers, owner-operators, and small transport offices.</li>
-          <li><strong>Regional speech first:</strong> Telugu and Hindi dominate Telangana/NH-44 corridors.</li>
+          <li><strong>Primary users:</strong> Independent drivers, owner-operators, and small transport businesses.</li>
+          <li><strong>Regional speech dominance:</strong> Telugu and Hindi are spoken daily across Telangana and NH-44 freight corridors.</li>
           <li><strong>Working capital protection:</strong> Small operators cannot absorb multi-day truck detentions.</li>
         </ul>
       </div>
     </div>
     <div class="foot">
       <span>Sources: <a href="https://www.niti.gov.in/sites/default/files/2021-06/FreightReportNationalLevel.pdf">NITI Aayog</a> · <a href="https://www.unescap.org/sites/default/d8files/event-documents/Session%202_WRI%20India_Aparna%20Vijaykumar.pdf">WRI India/UNESCAP</a> · <a href="https://bb-website-public-assets.s3.ap-south-1.amazonaws.com/legal-assets/pdf/Industry+Report.pdf">BlackBuck FY24 Report</a> · <a href="https://www.dpiit.gov.in/static/uploads/2025/09/c0d7c33f0b737ed71728ff6c2a35f1e7.pdf">DPIIT 2025</a></span>
-      <span>Beachhead numbers are pilot targets, not existing traction</span>
+      <span>Beachhead figures represent pilot targets, not existing traction</span>
     </div>
   </section>
 
-  <!-- SLIDE 4: SOLUTION REVEAL (DARK) -->
-  <section class="slide s-dark">
+  <!-- SLIDE 4: THE SOLUTION -->
+  <section class="slide">
     <div class="topbar">
-      <span class="brand">RAASTAVAANI</span>
-      <span>THE SOLUTION · CONTROLLED VOICE-TO-WORKFLOW · 04 / 12</span>
+      <span>RAASTAVAANI</span>
+      <span class="sec-meta">The RaastaVaani Solution · Slide 04 / 12</span>
     </div>
-    <h2>The driver speaks. RaastaVaani turns the situation into a validated workflow.</h2>
-    <svg viewBox="0 0 960 112" width="100%" height="104" style="margin: 6px 0;">
+    <h2>The driver speaks. RaastaVaani converts the situation into a validated, human-confirmed workflow.</h2>
+    <svg viewBox="0 0 960 108" width="100%" height="100" font-family="'Times New Roman', 'Liberation Serif', serif">
       <defs>
-        <marker id="cyarr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-          <path d="M0 0 L10 5 L0 10 z" fill="#22d3ee"/>
+        <marker id="blkarr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0 0 L10 5 L0 10 z" fill="#111111"/>
         </marker>
       </defs>
-      <rect x="4" y="16" width="160" height="76" fill="#131a24" stroke="#22d3ee" stroke-width="1.8"/>
-      <text x="84" y="48" fill="#22d3ee" font-size="14" font-weight="800" text-anchor="middle">1. SPEAK</text>
-      <text x="84" y="70" fill="#9fb0c3" font-size="10.5" text-anchor="middle">HI / TE / EN Voice</text>
-      <line x1="164" y1="54" x2="196" y2="54" stroke="#22d3ee" stroke-width="2" marker-end="url(#cyarr)"/>
+      <rect x="4" y="14" width="160" height="76" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+      <text x="84" y="46" fill="#111111" font-size="13.5" font-weight="700" text-anchor="middle">1. SPEAK</text>
+      <text x="84" y="68" fill="#525252" font-size="10.5" text-anchor="middle">HI / TE / EN Voice</text>
+      <line x1="164" y1="52" x2="196" y2="52" stroke="#111111" stroke-width="1.6" marker-end="url(#blkarr)"/>
 
-      <rect x="202" y="16" width="160" height="76" fill="#131a24" stroke="#22d3ee" stroke-width="1.8"/>
-      <text x="282" y="48" fill="#22d3ee" font-size="14" font-weight="800" text-anchor="middle">2. UNDERSTAND</text>
-      <text x="282" y="70" fill="#9fb0c3" font-size="10.5" text-anchor="middle">12 Intents · 8 Entities</text>
-      <line x1="362" y1="54" x2="394" y2="54" stroke="#22d3ee" stroke-width="2" marker-end="url(#cyarr)"/>
+      <rect x="202" y="14" width="160" height="76" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+      <text x="282" y="46" fill="#111111" font-size="13.5" font-weight="700" text-anchor="middle">2. UNDERSTAND</text>
+      <text x="282" y="68" fill="#525252" font-size="10.5" text-anchor="middle">12 Intents · 8 Entities</text>
+      <line x1="362" y1="52" x2="394" y2="52" stroke="#111111" stroke-width="1.6" marker-end="url(#blkarr)"/>
 
-      <rect x="400" y="16" width="160" height="76" fill="#131a24" stroke="#34d399" stroke-width="1.8"/>
-      <text x="480" y="48" fill="#34d399" font-size="14" font-weight="800" text-anchor="middle">3. VALIDATE</text>
-      <text x="480" y="70" fill="#9fb0c3" font-size="10.5" text-anchor="middle">Deterministic Rules</text>
-      <line x1="560" y1="54" x2="592" y2="54" stroke="#22d3ee" stroke-width="2" marker-end="url(#cyarr)"/>
+      <rect x="400" y="14" width="160" height="76" fill="#f5f5f5" stroke="#111111" stroke-width="1.5"/>
+      <text x="480" y="46" fill="#111111" font-size="13.5" font-weight="700" text-anchor="middle">3. VALIDATE</text>
+      <text x="480" y="68" fill="#525252" font-size="10.5" text-anchor="middle">Deterministic Rules</text>
+      <line x1="560" y1="52" x2="592" y2="52" stroke="#111111" stroke-width="1.6" marker-end="url(#blkarr)"/>
 
-      <rect x="598" y="16" width="160" height="76" fill="#1f190e" stroke="#f59e0b" stroke-width="1.8"/>
-      <text x="678" y="48" fill="#f59e0b" font-size="14" font-weight="800" text-anchor="middle">4. CONFIRM</text>
-      <text x="678" y="70" fill="#fde68a" font-size="10.5" text-anchor="middle">Explicit Human Gate</text>
-      <line x1="758" y1="54" x2="790" y2="54" stroke="#22d3ee" stroke-width="2" marker-end="url(#cyarr)"/>
+      <rect x="598" y="14" width="160" height="76" fill="#f5f5f5" stroke="#111111" stroke-width="2"/>
+      <text x="678" y="46" fill="#111111" font-size="13.5" font-weight="700" text-anchor="middle">4. CONFIRM</text>
+      <text x="678" y="68" fill="#2d2d2d" font-size="10.5" text-anchor="middle">Explicit Human Gate</text>
+      <line x1="758" y1="52" x2="790" y2="52" stroke="#111111" stroke-width="1.6" marker-end="url(#blkarr)"/>
 
-      <rect x="796" y="16" width="160" height="76" fill="#0e7490" stroke="#22d3ee" stroke-width="1.8"/>
-      <text x="876" y="48" fill="#ffffff" font-size="14" font-weight="800" text-anchor="middle">5. ACT</text>
-      <text x="876" y="70" fill="#cffafe" font-size="10.5" text-anchor="middle">Sim + Audit + PDF</text>
+      <rect x="796" y="14" width="160" height="76" fill="#111111"/>
+      <text x="876" y="46" fill="#ffffff" font-size="13.5" font-weight="700" text-anchor="middle">5. ACT</text>
+      <text x="876" y="68" fill="#e5e5e5" font-size="10.5" text-anchor="middle">Sim + Audit + PDF</text>
     </svg>
-    <div class="rule-grid-4" style="margin-top: 8px;">
+    <div class="rule-grid-4">
       <div class="rule-cell">
-        <h3>AI Interprets</h3>
-        <p style="font-size:10.5pt; color:var(--muted-on-dark);">Converts natural Hindi, Telugu, or English speech (including Indic numerals) into structured fields with confidence scores.</p>
+        <h3 style="border:none; padding:0;">AI Interprets</h3>
+        <p style="font-size:10.5pt;">Converts natural Hindi, Telugu, or English utterances (including Indic numerals) into structured fields with confidence scores.</p>
       </div>
       <div class="rule-cell">
-        <h3>Rules Validate</h3>
-        <p style="font-size:10.5pt; color:var(--muted-on-dark);">Deterministic regex and domain checks verify Indian plates (State + BH), 12-digit EWBs, and remaining km.</p>
+        <h3 style="border:none; padding:0;">Rules Validate</h3>
+        <p style="font-size:10.5pt;">Deterministic domain checks verify Indian vehicle plates (State + BH), 12-digit E-Way Bills, and remaining distance.</p>
       </div>
       <div class="rule-cell">
-        <h3>Driver Confirms</h3>
-        <p style="font-size:10.5pt; color:var(--muted-on-dark);">Critical identifiers always require explicit review and confirmation—never silently guessed or submitted.</p>
+        <h3 style="border:none; padding:0;">Driver Confirms</h3>
+        <p style="font-size:10.5pt;">Critical identifiers always require explicit driver review and confirmation—never silently guessed or submitted.</p>
       </div>
       <div class="rule-cell">
-        <h3>Engine Executes</h3>
-        <p style="font-size:10.5pt; color:var(--muted-on-dark);">12-state machine executes an idempotent simulated EWB workflow, logs audit events, and builds a PDF report.</p>
+        <h3 style="border:none; padding:0;">Engine Executes</h3>
+        <p style="font-size:10.5pt;">12-state workflow engine executes an idempotent simulated EWB update, logs audit events, and generates a PDF report.</p>
       </div>
     </div>
     <div class="foot">
-      <span>Core Innovation: Decoupling probabilistic speech understanding from deterministic compliance execution</span>
+      <span>Core Innovation: Strict separation between probabilistic speech interpretation and deterministic workflow execution</span>
       <span>Implemented in Round 2</span>
     </div>
   </section>
 
-  <!-- SLIDE 5: CUSTOM VOICE WORKFLOW DIAGRAM + LIVE VOICE SCREENSHOT (WARM OFF-WHITE) -->
-  <section class="slide s-light">
+  <!-- SLIDE 5: VOICE WORKFLOW & LIVE INTERACTION -->
+  <section class="slide">
     <div class="topbar">
-      <span class="brand">RAASTAVAANI</span>
-      <span>VOICE WORKFLOW &amp; LIVE INTERACTION · 05 / 12</span>
+      <span>RAASTAVAANI</span>
+      <span class="sec-meta">Implemented Workflow &amp; Live Capture · Slide 05 / 12</span>
     </div>
-    <h2>One end-to-end breakdown workflow—tested in Hindi, Telugu, and English</h2>
-    <div class="col-2-asym" style="align-items: start;">
+    <h2>One complete breakdown workflow—verified end-to-end in Hindi, Telugu, and English</h2>
+    <div class="col-2-asym">
       <div>
-        <svg viewBox="0 0 480 415" width="100%" height="385">
+        <svg viewBox="0 0 480 415" width="100%" height="385" font-family="'Times New Roman', 'Liberation Serif', serif">
           <defs>
-            <marker id="dkarr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M0 0 L10 5 L0 10 z" fill="#0e7490"/>
+            <marker id="blk2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0 0 L10 5 L0 10 z" fill="#111111"/>
             </marker>
           </defs>
-          <!-- Vertical custom engineering flow -->
-          <rect x="8" y="4" width="205" height="36" fill="#111820"/><text x="110" y="27" fill="#f6f4ef" font-size="11.5" font-weight="800" text-anchor="middle">1. Driver Speaks (HI / TE / EN)</text>
-          <line x1="110" y1="40" x2="110" y2="54" stroke="#0e7490" stroke-width="2" marker-end="url(#dkarr)"/>
+          <rect x="6" y="4" width="212" height="36" fill="#111111"/><text x="112" y="27" fill="#ffffff" font-size="11.5" font-weight="700" text-anchor="middle">1. Driver Speaks (HI / TE / EN)</text>
+          <line x1="112" y1="40" x2="112" y2="54" stroke="#111111" stroke-width="1.5" marker-end="url(#blk2)"/>
 
-          <rect x="8" y="56" width="205" height="36" fill="#ece8df" stroke="#111820"/><text x="110" y="79" fill="#111820" font-size="11.5" font-weight="700" text-anchor="middle">2. ASR + Language Detection</text>
-          <line x1="110" y1="92" x2="110" y2="106" stroke="#0e7490" stroke-width="2" marker-end="url(#dkarr)"/>
+          <rect x="6" y="56" width="212" height="36" fill="#ffffff" stroke="#111111"/><text x="112" y="79" fill="#111111" font-size="11.5" font-weight="700" text-anchor="middle">2. ASR + Language Selection</text>
+          <line x1="112" y1="92" x2="112" y2="106" stroke="#111111" stroke-width="1.5" marker-end="url(#blk2)"/>
 
-          <rect x="8" y="108" width="205" height="36" fill="#ece8df" stroke="#111820"/><text x="110" y="131" fill="#111820" font-size="11.5" font-weight="700" text-anchor="middle">3. Intent + Entity Extraction</text>
-          <line x1="110" y1="144" x2="110" y2="158" stroke="#0e7490" stroke-width="2" marker-end="url(#dkarr)"/>
+          <rect x="6" y="108" width="212" height="36" fill="#ffffff" stroke="#111111"/><text x="112" y="131" fill="#111111" font-size="11.5" font-weight="700" text-anchor="middle">3. Intent + Entity Extraction</text>
+          <line x1="112" y1="144" x2="112" y2="158" stroke="#111111" stroke-width="1.5" marker-end="url(#blk2)"/>
 
-          <rect x="8" y="160" width="205" height="36" fill="#fef3c7" stroke="#b45309"/><text x="110" y="183" fill="#78350f" font-size="11.5" font-weight="800" text-anchor="middle">4. Confidence &amp; Missing Check</text>
-          <!-- Clarification loop -->
-          <line x1="213" y1="178" x2="265" y2="178" stroke="#b45309" stroke-width="1.8"/>
-          <rect x="265" y="156" width="205" height="44" fill="#fffbeb" stroke="#b45309"/>
-          <text x="367" y="175" fill="#78350f" font-size="10.5" font-weight="800" text-anchor="middle">Missing / Low Conf (&lt;0.65)?</text>
-          <text x="367" y="191" fill="#78350f" font-size="9.5" text-anchor="middle">Ask short HI/TE/EN follow-up</text>
-          <path d="M367 156 L367 22 L217 22" fill="none" stroke="#b45309" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#dkarr)"/>
+          <rect x="6" y="160" width="212" height="36" fill="#f5f5f5" stroke="#111111" stroke-width="1.5"/><text x="112" y="183" fill="#111111" font-size="11.5" font-weight="700" text-anchor="middle">4. Confidence &amp; Missing Check</text>
+          <line x1="218" y1="178" x2="262" y2="178" stroke="#111111" stroke-width="1.4"/>
+          <rect x="262" y="156" width="212" height="44" fill="#f5f5f5" stroke="#111111"/>
+          <text x="368" y="175" fill="#111111" font-size="11" font-weight="700" text-anchor="middle">Missing / Low Conf (&lt;0.65)?</text>
+          <text x="368" y="191" fill="#525252" font-size="10" text-anchor="middle">Ask short HI / TE / EN follow-up</text>
+          <path d="M368 156 L368 22 L222 22" fill="none" stroke="#111111" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#blk2)"/>
 
-          <line x1="110" y1="196" x2="110" y2="210" stroke="#0e7490" stroke-width="2" marker-end="url(#dkarr)"/>
-          <rect x="8" y="212" width="205" height="36" fill="#ece8df" stroke="#047857"/><text x="110" y="235" fill="#047857" font-size="11.5" font-weight="800" text-anchor="middle">5. Deterministic Validation</text>
-          <line x1="110" y1="248" x2="110" y2="262" stroke="#0e7490" stroke-width="2" marker-end="url(#dkarr)"/>
+          <line x1="112" y1="196" x2="112" y2="210" stroke="#111111" stroke-width="1.5" marker-end="url(#blk2)"/>
+          <rect x="6" y="212" width="212" height="36" fill="#ffffff" stroke="#111111"/><text x="112" y="235" fill="#111111" font-size="11.5" font-weight="700" text-anchor="middle">5. Deterministic Validation</text>
+          <line x1="112" y1="248" x2="112" y2="262" stroke="#111111" stroke-width="1.5" marker-end="url(#blk2)"/>
 
-          <rect x="8" y="264" width="205" height="36" fill="#fef3c7" stroke="#b45309"/><text x="110" y="287" fill="#78350f" font-size="11.5" font-weight="800" text-anchor="middle">6. Explicit Human Confirmation</text>
-          <line x1="110" y1="300" x2="110" y2="314" stroke="#0e7490" stroke-width="2" marker-end="url(#dkarr)"/>
+          <rect x="6" y="264" width="212" height="36" fill="#f5f5f5" stroke="#111111" stroke-width="1.8"/><text x="112" y="287" fill="#111111" font-size="11.5" font-weight="700" text-anchor="middle">6. Explicit Human Confirmation</text>
+          <line x1="112" y1="300" x2="112" y2="314" stroke="#111111" stroke-width="1.5" marker-end="url(#blk2)"/>
 
-          <rect x="8" y="316" width="205" height="36" fill="#0e7490"/><text x="110" y="339" fill="#ffffff" font-size="11.5" font-weight="800" text-anchor="middle">7. Simulated EWB Execution</text>
-          <line x1="110" y1="352" x2="110" y2="366" stroke="#0e7490" stroke-width="2" marker-end="url(#dkarr)"/>
+          <rect x="6" y="316" width="212" height="36" fill="#ffffff" stroke="#111111"/><text x="112" y="339" fill="#111111" font-size="11.5" font-weight="700" text-anchor="middle">7. Simulated EWB Execution</text>
+          <line x1="112" y1="352" x2="112" y2="366" stroke="#111111" stroke-width="1.5" marker-end="url(#blk2)"/>
 
-          <rect x="8" y="368" width="205" height="36" fill="#111820"/><text x="110" y="391" fill="#22d3ee" font-size="11.5" font-weight="800" text-anchor="middle">8. Audit Log + ReportLab PDF</text>
+          <rect x="6" y="368" width="212" height="36" fill="#111111"/><text x="112" y="391" fill="#ffffff" font-size="11.5" font-weight="700" text-anchor="middle">8. Audit Log + ReportLab PDF</text>
 
-          <!-- Annotations right bottom -->
-          <rect x="265" y="230" width="205" height="174" fill="#ece8df" stroke="#d1cbc0"/>
-          <text x="278" y="252" fill="#0e7490" font-size="10.5" font-weight="800">VERIFIED MULTILINGUAL PATHS</text>
-          <text x="278" y="274" fill="#111820" font-size="10" font-weight="700">Hindi (हिन्दी):</text>
-          <text x="278" y="290" fill="#475569" font-size="9.5">"मेरी गाड़ी TS09 AB 1234 खराब..."</text>
-          <text x="278" y="316" fill="#111820" font-size="10" font-weight="700">Telugu (తెలుగు):</text>
-          <text x="278" y="332" fill="#475569" font-size="9.5">"నా లారీ కామారెడ్డి దగ్గర పాడై..."</text>
-          <text x="278" y="358" fill="#111820" font-size="10" font-weight="700">English:</text>
-          <text x="278" y="374" fill="#475569" font-size="9.5">"My truck broke down near..."</text>
-          <text x="278" y="394" fill="#047857" font-size="9.5" font-weight="700">All 3 tested end-to-end (21/21 PASS)</text>
+          <rect x="262" y="226" width="212" height="178" fill="#ffffff" stroke="#d4d4d4"/>
+          <text x="274" y="248" fill="#111111" font-size="11" font-weight="700">VERIFIED MULTILINGUAL PATHS</text>
+          <line x1="274" y1="255" x2="462" y2="255" stroke="#111111" stroke-width="0.8"/>
+          <text x="274" y="276" fill="#111111" font-size="10.5" font-weight="700">Hindi (हिन्दी):</text>
+          <text x="274" y="292" fill="#525252" font-size="10">"मेरी गाड़ी TS09 AB 1234 खराब..."</text>
+          <text x="274" y="318" fill="#111111" font-size="10.5" font-weight="700">Telugu (తెలుగు):</text>
+          <text x="274" y="334" fill="#525252" font-size="10">"నా లారీ కామారెడ్డి దగ్గర పాడై..."</text>
+          <text x="274" y="360" fill="#111111" font-size="10.5" font-weight="700">English:</text>
+          <text x="274" y="376" fill="#525252" font-size="10">"My truck broke down near..."</text>
+          <text x="274" y="396" fill="#111111" font-size="10" font-weight="700">All 3 tested end-to-end (21/21 PASS)</text>
         </svg>
       </div>
       <div>
-        <div style="border:1px solid var(--border-light); background:#0b0f14; padding:6px;">
-          <img src="shot_driver_voice.png" style="width:100%; height:auto; display:block;" alt="Live RaastaVaani Voice Workspace screenshot">
+        <div class="shot-frame">
+          <img src="shot_driver_voice.png" alt="Actual Driver Voice Workspace screenshot">
         </div>
-        <p style="font-size:9.5pt; color:var(--muted-on-light); margin-top:7px;">
-          <strong>Actual Screenshot:</strong> Live Hindi session in <code>NEEDS CLARIFICATION</code> state—existing vehicle, location, and tyre puncture extracted while missing EWB &amp; replacement truck are flagged cleanly.
+        <p class="shot-cap">
+          Actual screenshot captured from the running FastAPI backend: Hindi breakdown session in NEEDS CLARIFICATION state showing extracted vehicle, location, and reason while flagging missing fields.
         </p>
       </div>
     </div>
     <div class="foot">
-      <span>Live capture from FastAPI backend (<code>POST /api/v1/sessions/{id}/messages</code>)</span>
+      <span>Live API capture: POST /api/v1/sessions/{id}/messages</span>
       <span>12 explicit workflow states persisted in SQLite</span>
     </div>
   </section>
 
-  <!-- SLIDE 6: TECHNICAL & PROVIDER ARCHITECTURE (DARK) -->
-  <section class="slide s-dark">
+  <!-- SLIDE 6: TECHNICAL & PROVIDER ARCHITECTURE -->
+  <section class="slide">
     <div class="topbar">
-      <span class="brand">RAASTAVAANI</span>
-      <span>TECHNICAL &amp; PROVIDER ARCHITECTURE · 06 / 12</span>
+      <span>RAASTAVAANI</span>
+      <span class="sec-meta">Technical &amp; Provider Architecture · Slide 06 / 12</span>
     </div>
-    <h2>Modular monolith with isolated provider adapters and zero vendor lock-in</h2>
-    <svg viewBox="0 0 960 220" width="100%" height="202">
+    <h2>Modular monolith with isolated voice adapters and zero single-provider lock-in</h2>
+    <svg viewBox="0 0 960 220" width="100%" height="202" font-family="'Times New Roman', 'Liberation Serif', serif">
       <defs>
-        <marker id="cy2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-          <path d="M0 0 L10 5 L0 10 z" fill="#22d3ee"/>
+        <marker id="blk3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0 0 L10 5 L0 10 z" fill="#111111"/>
         </marker>
       </defs>
-      <!-- Left: Provider branching tree -->
-      <text x="10" y="18" fill="#22d3ee" font-size="11" font-weight="800" letter-spacing="1">PROVIDER FALLBACK TREE</text>
-      <rect x="10" y="76" width="125" height="44" fill="#131a24" stroke="#22d3ee" stroke-width="1.6"/>
-      <text x="72" y="102" fill="#f5f3ee" font-size="12" font-weight="800" text-anchor="middle">Voice Layer</text>
+      <text x="10" y="18" fill="#111111" font-size="11.5" font-weight="700" letter-spacing="0.5">PROVIDER FALLBACK ARCHITECTURE</text>
+      <rect x="10" y="76" width="125" height="44" fill="#111111"/>
+      <text x="72" y="102" fill="#ffffff" font-size="12" font-weight="700" text-anchor="middle">Voice Layer</text>
 
-      <!-- Branching lines -->
-      <path d="M135 98 L168 98 L168 42 L202 42" fill="none" stroke="#22d3ee" stroke-width="1.8" marker-end="url(#cy2)"/>
-      <path d="M135 98 L202 98" fill="none" stroke="#22d3ee" stroke-width="1.8" marker-end="url(#cy2)"/>
-      <path d="M135 98 L168 98 L168 154 L202 154" fill="none" stroke="#f59e0b" stroke-width="1.8" marker-end="url(#cy2)"/>
+      <path d="M135 98 L168 98 L168 42 L202 42" fill="none" stroke="#111111" stroke-width="1.6" marker-end="url(#blk3)"/>
+      <path d="M135 98 L202 98" fill="none" stroke="#111111" stroke-width="1.6" marker-end="url(#blk3)"/>
+      <path d="M135 98 L168 98 L168 154 L202 154" fill="none" stroke="#111111" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#blk3)"/>
 
-      <rect x="206" y="22" width="195" height="40" fill="#0e7490" stroke="#22d3ee"/>
-      <text x="303" y="40" fill="#ffffff" font-size="11.5" font-weight="800" text-anchor="middle">1. BHASHINI (Primary)</text>
-      <text x="303" y="54" fill="#cffafe" font-size="9.5" text-anchor="middle">ULCA ASR / TTS / NMT (hi, te, en)</text>
+      <rect x="206" y="22" width="198" height="40" fill="#f5f5f5" stroke="#111111" stroke-width="1.5"/>
+      <text x="305" y="40" fill="#111111" font-size="11.5" font-weight="700" text-anchor="middle">1. BHASHINI (Primary)</text>
+      <text x="305" y="54" fill="#525252" font-size="10" text-anchor="middle">ULCA ASR / TTS / NMT (hi, te, en)</text>
 
-      <rect x="206" y="78" width="195" height="40" fill="#131a24" stroke="#22d3ee"/>
-      <text x="303" y="96" fill="#f5f3ee" font-size="11.5" font-weight="800" text-anchor="middle">2. Browser Fallback</text>
-      <text x="303" y="110" fill="#9fb0c3" font-size="9.5" text-anchor="middle">Web Speech API (zero API key)</text>
+      <rect x="206" y="78" width="198" height="40" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
+      <text x="305" y="96" fill="#111111" font-size="11.5" font-weight="700" text-anchor="middle">2. Browser Fallback</text>
+      <text x="305" y="110" fill="#525252" font-size="10" text-anchor="middle">Web Speech API (zero API key)</text>
 
-      <rect x="206" y="134" width="195" height="40" fill="#1f190e" stroke="#f59e0b"/>
-      <text x="303" y="152" fill="#fde68a" font-size="11.5" font-weight="800" text-anchor="middle">3. Explicit Demo Mode</text>
-      <text x="303" y="166" fill="#fcd34d" font-size="9.5" text-anchor="middle">Labeled deterministic utterances</text>
+      <rect x="206" y="134" width="198" height="40" fill="#ffffff" stroke="#111111" stroke-width="1.2" stroke-dasharray="4,2"/>
+      <text x="305" y="152" fill="#111111" font-size="11.5" font-weight="700" text-anchor="middle">3. Explicit Demo Mode</text>
+      <text x="305" y="166" fill="#525252" font-size="10" text-anchor="middle">Labeled deterministic utterances</text>
 
-      <!-- Divider -->
-      <line x1="428" y1="10" x2="428" y2="205" stroke="#263242" stroke-width="1.5"/>
+      <line x1="428" y1="10" x2="428" y2="205" stroke="#d4d4d4" stroke-width="1.2"/>
 
-      <!-- Right: Backend Modular Monolith -->
-      <text x="452" y="18" fill="#22d3ee" font-size="11" font-weight="800" letter-spacing="1">FASTAPI MODULAR MONOLITH (/api/v1)</text>
+      <text x="452" y="18" fill="#111111" font-size="11.5" font-weight="700" letter-spacing="0.5">FASTAPI MODULAR MONOLITH (/api/v1)</text>
+      <rect x="452" y="34" width="235" height="44" fill="#ffffff" stroke="#111111"/>
+      <text x="569" y="54" fill="#111111" font-size="11.5" font-weight="700" text-anchor="middle">Intelligence Engine</text>
+      <text x="569" y="69" fill="#525252" font-size="10" text-anchor="middle">intent.py · entities.py · confidence.py</text>
 
-      <rect x="452" y="34" width="235" height="44" fill="#131a24" stroke="#334155"/>
-      <text x="569" y="54" fill="#f5f3ee" font-size="11.5" font-weight="800" text-anchor="middle">Intelligence Engine</text>
-      <text x="569" y="69" fill="#9fb0c3" font-size="9.5" text-anchor="middle">intent.py · entities.py · confidence.py</text>
+      <rect x="712" y="34" width="238" height="44" fill="#f5f5f5" stroke="#111111"/>
+      <text x="831" y="54" fill="#111111" font-size="11.5" font-weight="700" text-anchor="middle">Domain Validators</text>
+      <text x="831" y="69" fill="#525252" font-size="10" text-anchor="middle">validators.py · gst_rules.py (v1.0)</text>
 
-      <rect x="712" y="34" width="238" height="44" fill="#131a24" stroke="#34d399"/>
-      <text x="831" y="54" fill="#34d399" font-size="11.5" font-weight="800" text-anchor="middle">Domain Validators</text>
-      <text x="831" y="69" fill="#9fb0c3" font-size="9.5" text-anchor="middle">validators.py · gst_rules.py (v1.0)</text>
+      <line x1="687" y1="56" x2="708" y2="56" stroke="#111111" stroke-width="1.5" marker-end="url(#blk3)"/>
 
-      <line x1="687" y1="56" x2="708" y2="56" stroke="#22d3ee" stroke-width="1.8" marker-end="url(#cy2)"/>
+      <rect x="452" y="96" width="498" height="42" fill="#f5f5f5" stroke="#111111" stroke-width="1.6"/>
+      <text x="701" y="121" fill="#111111" font-size="12" font-weight="700" text-anchor="middle">12-State Workflow Orchestrator + Mandatory Human Confirmation Gate</text>
 
-      <rect x="452" y="96" width="498" height="42" fill="#131a24" stroke="#22d3ee"/>
-      <text x="701" y="121" fill="#f5f3ee" font-size="12" font-weight="800" text-anchor="middle">12-State Workflow Orchestrator + Mandatory Confirmation Gate</text>
+      <line x1="831" y1="78" x2="831" y2="92" stroke="#111111" stroke-width="1.5" marker-end="url(#blk3)"/>
+      <line x1="570" y1="138" x2="570" y2="154" stroke="#111111" stroke-width="1.5" marker-end="url(#blk3)"/>
+      <line x1="831" y1="138" x2="831" y2="154" stroke="#111111" stroke-width="1.5" marker-end="url(#blk3)"/>
 
-      <line x1="831" y1="78" x2="831" y2="92" stroke="#22d3ee" stroke-width="1.8" marker-end="url(#cy2)"/>
-      <line x1="570" y1="138" x2="570" y2="154" stroke="#22d3ee" stroke-width="1.8" marker-end="url(#cy2)"/>
-      <line x1="831" y1="138" x2="831" y2="154" stroke="#22d3ee" stroke-width="1.8" marker-end="url(#cy2)"/>
+      <rect x="452" y="158" width="235" height="44" fill="#ffffff" stroke="#111111"/>
+      <text x="569" y="178" fill="#111111" font-size="11.5" font-weight="700" text-anchor="middle">GST Simulation Service</text>
+      <text x="569" y="193" fill="#525252" font-size="10" text-anchor="middle">Idempotency-Key · ReportLab PDF</text>
 
-      <rect x="452" y="158" width="235" height="44" fill="#1f190e" stroke="#f59e0b"/>
-      <text x="569" y="178" fill="#fde68a" font-size="11.5" font-weight="800" text-anchor="middle">GST Simulation Service</text>
-      <text x="569" y="193" fill="#fcd34d" font-size="9.5" text-anchor="middle">Idempotency-Key · ReportLab PDF</text>
-
-      <rect x="712" y="158" width="238" height="44" fill="#0e7490" stroke="#22d3ee"/>
-      <text x="831" y="178" fill="#ffffff" font-size="11.5" font-weight="800" text-anchor="middle">SQLite Persistence (7 Tables)</text>
-      <text x="831" y="193" fill="#cffafe" font-size="9.5" text-anchor="middle">UUIDs · UTC · Immutable audit_logs</text>
+      <rect x="712" y="158" width="238" height="44" fill="#111111"/>
+      <text x="831" y="178" fill="#ffffff" font-size="11.5" font-weight="700" text-anchor="middle">SQLite Persistence (7 Tables)</text>
+      <text x="831" y="193" fill="#e5e5e5" font-size="10" text-anchor="middle">UUIDs · UTC · Immutable audit_logs</text>
     </svg>
-    <div class="col-3-eq" style="border-top: 1px solid var(--border-dark); padding-top: 12px;">
+    <div class="col-3-eq">
       <div>
         <h3>Frontend Stack</h3>
-        <p style="font-size:10.5pt; color:var(--muted-on-dark);">React 18, TypeScript, Vite, Tailwind CSS, Nginx reverse proxy on port 3000.</p>
+        <p style="font-size:10.5pt;">React 18, TypeScript, Vite, Tailwind CSS, and Nginx reverse proxy exposed on port 3000.</p>
       </div>
       <div>
         <h3>Backend Stack</h3>
-        <p style="font-size:10.5pt; color:var(--muted-on-dark);">Python 3.11/3.12, FastAPI, Pydantic, SQLite3, ReportLab + Noto Indic fonts.</p>
+        <p style="font-size:10.5pt;">Python 3.11/3.12, FastAPI, Pydantic, SQLite3, and ReportLab with Noto Indic Unicode fonts.</p>
       </div>
       <div>
         <h3>Packaging &amp; CI</h3>
-        <p style="font-size:10.5pt; color:var(--muted-on-dark);">Docker Compose with persistent volume, <code>Makefile</code> quality gate, GitHub Actions CI.</p>
+        <p style="font-size:10.5pt;">Docker Compose with persistent volume, Makefile quality gate, and GitHub Actions CI.</p>
       </div>
     </div>
     <div class="foot">
-      <span>BHASHINI Reference: <a href="https://bhashini.gov.in/">bhashini.gov.in</a> · <a href="https://bhashini.gitbook.io/bhashini-apis">BHASHINI ULCA API Docs</a></span>
-      <span>Active provider always displayed in UI</span>
+      <span>BHASHINI Reference: <a href="https://bhashini.gov.in/">bhashini.gov.in</a> · <a href="https://bhashini.gitbook.io/bhashini-apis">BHASHINI ULCA API Documentation</a></span>
+      <span>Active voice provider displayed transparently in UI</span>
     </div>
   </section>
 
-  <!-- SLIDE 7: TRUST & SAFETY ARCHITECTURE (WARM OFF-WHITE) -->
-  <section class="slide s-light">
+  <!-- SLIDE 7: TRUST & SAFETY ARCHITECTURE -->
+  <section class="slide">
     <div class="topbar">
-      <span class="brand">RAASTAVAANI</span>
-      <span>SAFETY &amp; RELIABILITY ARCHITECTURE · 07 / 12</span>
+      <span>RAASTAVAANI</span>
+      <span class="sec-meta">Safety &amp; Reliability Architecture · Slide 07 / 12</span>
     </div>
-    <h2>AI does not execute blindly—four hard gates prevent silent compliance errors</h2>
-    <svg viewBox="0 0 960 92" width="100%" height="84">
+    <h2>AI does not execute blindly—four engineering gates prevent silent compliance errors</h2>
+    <svg viewBox="0 0 960 92" width="100%" height="84" font-family="'Times New Roman', 'Liberation Serif', serif">
       <defs>
-        <marker id="dk2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-          <path d="M0 0 L10 5 L0 10 z" fill="#111820"/>
+        <marker id="blk4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0 0 L10 5 L0 10 z" fill="#111111"/>
         </marker>
       </defs>
-      <rect x="4" y="12" width="212" height="66" fill="#ece8df" stroke="#111820" stroke-width="1.5"/>
-      <text x="110" y="39" fill="#0e7490" font-size="13" font-weight="800" text-anchor="middle">AI → INTERPRET</text>
-      <text x="110" y="59" fill="#475569" font-size="10" text-anchor="middle">Scores every extracted field</text>
-      <line x1="216" y1="45" x2="246" y2="45" stroke="#111820" stroke-width="2" marker-end="url(#dk2)"/>
+      <rect x="4" y="12" width="212" height="66" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+      <text x="110" y="39" fill="#111111" font-size="13" font-weight="700" text-anchor="middle">AI → INTERPRET</text>
+      <text x="110" y="59" fill="#525252" font-size="10.5" text-anchor="middle">Scores every extracted field</text>
+      <line x1="216" y1="45" x2="246" y2="45" stroke="#111111" stroke-width="1.6" marker-end="url(#blk4)"/>
 
-      <rect x="252" y="12" width="212" height="66" fill="#ece8df" stroke="#047857" stroke-width="1.5"/>
-      <text x="358" y="39" fill="#047857" font-size="13" font-weight="800" text-anchor="middle">RULES → VALIDATE</text>
-      <text x="358" y="59" fill="#475569" font-size="10" text-anchor="middle">Rejects bad plates &amp; EWBs</text>
-      <line x1="464" y1="45" x2="494" y2="45" stroke="#111820" stroke-width="2" marker-end="url(#dk2)"/>
+      <rect x="252" y="12" width="212" height="66" fill="#f5f5f5" stroke="#111111" stroke-width="1.4"/>
+      <text x="358" y="39" fill="#111111" font-size="13" font-weight="700" text-anchor="middle">RULES → VALIDATE</text>
+      <text x="358" y="59" fill="#525252" font-size="10.5" text-anchor="middle">Rejects bad plates &amp; EWBs</text>
+      <line x1="464" y1="45" x2="494" y2="45" stroke="#111111" stroke-width="1.6" marker-end="url(#blk4)"/>
 
-      <rect x="500" y="12" width="212" height="66" fill="#fef3c7" stroke="#b45309" stroke-width="1.8"/>
-      <text x="606" y="39" fill="#78350f" font-size="13" font-weight="800" text-anchor="middle">HUMAN → CONFIRM</text>
-      <text x="606" y="59" fill="#78350f" font-size="10" text-anchor="middle">Mandatory critical-field sign-off</text>
-      <line x1="712" y1="45" x2="742" y2="45" stroke="#111820" stroke-width="2" marker-end="url(#dk2)"/>
+      <rect x="500" y="12" width="212" height="66" fill="#f5f5f5" stroke="#111111" stroke-width="2"/>
+      <text x="606" y="39" fill="#111111" font-size="13" font-weight="700" text-anchor="middle">HUMAN → CONFIRM</text>
+      <text x="606" y="59" fill="#2d2d2d" font-size="10.5" text-anchor="middle">Mandatory critical-field sign-off</text>
+      <line x1="712" y1="45" x2="742" y2="45" stroke="#111111" stroke-width="1.6" marker-end="url(#blk4)"/>
 
-      <rect x="748" y="12" width="208" height="66" fill="#111820"/>
-      <text x="852" y="39" fill="#22d3ee" font-size="13" font-weight="800" text-anchor="middle">ENGINE → EXECUTE</text>
-      <text x="852" y="59" fill="#cbd5e1" font-size="10" text-anchor="middle">Idempotent sim + audit log</text>
+      <rect x="748" y="12" width="208" height="66" fill="#111111"/>
+      <text x="852" y="39" fill="#ffffff" font-size="13" font-weight="700" text-anchor="middle">ENGINE → EXECUTE</text>
+      <text x="852" y="59" fill="#e5e5e5" font-size="10.5" text-anchor="middle">Idempotent sim + audit log</text>
     </svg>
     <table>
       <thead>
@@ -577,69 +634,69 @@
       <tbody>
         <tr>
           <td><strong>Field Confidence Policy</strong></td>
-          <td>Engineering thresholds: <code>&gt;=0.90</code> High · <code>0.65–0.89</code> Confirm · <code>&lt;0.65</code> Clarify.</td>
-          <td>Low-confidence fields trigger follow-up questions automatically.</td>
+          <td>Engineering thresholds: ≥0.90 High · 0.65–0.89 Confirm · &lt;0.65 Clarify.</td>
+          <td>Low-confidence fields automatically trigger follow-up clarification.</td>
         </tr>
         <tr>
           <td><strong>Critical-Field Gate</strong></td>
-          <td>Existing vehicle, replacement vehicle, and 12-digit EWB always require driver confirmation.</td>
+          <td>Existing vehicle, replacement vehicle, and 12-digit EWB always require explicit driver approval.</td>
           <td>Execution without confirmation returns HTTP 409 (100% blocked).</td>
         </tr>
         <tr>
           <td><strong>Idempotency &amp; State Lock</strong></td>
-          <td><code>Idempotency-Key</code> header replays safely; completed cases reject second runs.</td>
-          <td>Duplicate transactions prevented across retries and new keys.</td>
+          <td>Idempotency-Key header replays safely; completed cases reject duplicate execution.</td>
+          <td>Prevents duplicate transactions across retries and new keys.</td>
         </tr>
         <tr>
           <td><strong>Immutable Audit &amp; Honesty</strong></td>
-          <td>Append-only <code>audit_logs</code> table; every output stamped <code>SIMULATED — NOT SUBMITTED TO GSTN</code>.</td>
-          <td>Zero false claims of official GSTN submission.</td>
+          <td>Append-only audit_logs table; every result stamped SIMULATED — NOT SUBMITTED TO GSTN.</td>
+          <td>Zero false claims of official GSTN filing.</td>
         </tr>
       </tbody>
     </table>
     <div class="foot">
-      <span>Thresholds (0.90 / 0.65) are engineering guardrails, not claims of field-measured highway ASR accuracy</span>
+      <span>Note: Thresholds (0.90 / 0.65) are engineering guardrails, not claims of field-measured highway ASR accuracy</span>
       <span>Verified by 21/21 automated tests</span>
     </div>
   </section>
 
-  <!-- SLIDE 8: ACTUAL PRODUCT INTERFACE (DARK — REAL SCREENSHOTS) -->
-  <section class="slide s-dark">
+  <!-- SLIDE 8: ACTUAL PRODUCT INTERFACE -->
+  <section class="slide">
     <div class="topbar">
-      <span class="brand">RAASTAVAANI</span>
-      <span>ACTUAL PRODUCT EVIDENCE · LIVE SCREENSHOTS · 08 / 12</span>
+      <span>RAASTAVAANI</span>
+      <span class="sec-meta">Actual Product Evidence · Live Captures · Slide 08 / 12</span>
     </div>
-    <h2>Real outputs captured directly from the working FastAPI backend</h2>
-    <div style="display:grid; grid-template-columns: 1.15fr 1.15fr 0.72fr; gap: 14px; align-items: start; margin-top: 2px;">
-      <div class="shot-box">
+    <h2>Real application outputs captured directly from the running FastAPI backend</h2>
+    <div style="display:grid; grid-template-columns: 1.15fr 1.15fr 0.72fr; gap: 14px; align-items: start;">
+      <div class="shot-frame">
         <img src="shot_review_confirm.png" alt="Live Extracted Review and Confirmation Gate screenshot">
         <div class="shot-cap">1. Extracted Review &amp; Driver Confirmation Gate (Hindi)</div>
       </div>
-      <div class="shot-box">
+      <div class="shot-frame">
         <img src="shot_fleet_dashboard.png" alt="Live Fleet Operator Dashboard screenshot">
         <div class="shot-cap">2. Fleet Operator Dashboard (Live SQLite Records)</div>
       </div>
-      <div class="shot-box">
+      <div class="shot-frame">
         <img src="shot_pdf_report.png" alt="Actual ReportLab PDF report screenshot">
         <div class="shot-cap">3. Generated ReportLab Unicode PDF</div>
       </div>
     </div>
-    <div class="notice-amber" style="margin-top: 2px;">
-      <strong>100% Authentic Product Evidence:</strong> All three views above were captured from a live local FastAPI server executing a Hindi breakdown workflow end-to-end—not mockups or static Figma designs.
+    <div class="notice-box">
+      <strong>Authentic Product Evidence:</strong> All three captures above were generated directly from the running local FastAPI server executing a complete Hindi breakdown workflow end-to-end—not static mockups.
     </div>
     <div class="foot">
-      <span>Live API flow: <code>POST /sessions</code> → <code>POST /messages</code> → <code>POST /confirm</code> → <code>POST /execute-simulation</code> → <code>GET /reports/{id}</code></span>
-      <span>All screenshots archived in <code>docs/screenshots/</code></span>
+      <span>Live API flow: POST /sessions → POST /messages → POST /confirm → POST /execute-simulation → GET /reports/{id}</span>
+      <span>Archived in docs/screenshots/</span>
     </div>
   </section>
 
-  <!-- SLIDE 9: DEPENDENCIES & FALLBACK ARCHITECTURE (WARM OFF-WHITE) -->
-  <section class="slide s-light">
+  <!-- SLIDE 9: DEPENDENCIES & FALLBACKS -->
+  <section class="slide">
     <div class="topbar">
-      <span class="brand">RAASTAVAANI</span>
-      <span>DEPENDENCIES &amp; FALLBACK STRATEGY · 09 / 12</span>
+      <span>RAASTAVAANI</span>
+      <span class="sec-meta">Dependencies &amp; Fallback Strategy · Slide 09 / 12</span>
     </div>
-    <h2>Reproducible on any machine with zero API keys required</h2>
+    <h2>Reproducible on any machine with zero external API keys required</h2>
     <table>
       <thead>
         <tr>
@@ -654,12 +711,12 @@
           <td><strong>ASR (Speech-to-Text)</strong></td>
           <td>BHASHINI ULCA API</td>
           <td>Browser Web Speech API → Explicit Demo Mode</td>
-          <td>Optional (<code>BHASHINI_API_KEY</code>, <code>USER_ID</code>, <code>BASE_URL</code>)</td>
+          <td>Optional (BHASHINI_API_KEY, USER_ID, BASE_URL)</td>
         </tr>
         <tr>
           <td><strong>TTS (Text-to-Speech)</strong></td>
           <td>BHASHINI ULCA TTS</td>
-          <td>Browser <code>speechSynthesis</code> → Text UI</td>
+          <td>Browser speechSynthesis → Text UI</td>
           <td>Optional (same BHASHINI credentials)</td>
         </tr>
         <tr>
@@ -682,128 +739,128 @@
         </tr>
       </tbody>
     </table>
-    <div class="notice-amber">
-      <strong>Honest External Credential Disclosure:</strong> Live server-side BHASHINI ASR/TTS activates only when valid ULCA credentials are supplied via environment variables. Without them, <code>docker compose up --build</code> boots cleanly using Browser Voice and explicitly labeled Demo Mode.
+    <div class="notice-box">
+      <strong>External Credential Disclosure:</strong> Live server-side BHASHINI ASR/TTS activates only when valid ULCA credentials are configured. Without them, <em>docker compose up --build</em> boots cleanly with Browser Voice and explicitly labeled Demo Mode.
     </div>
     <div class="foot">
-      <span>Configuration contract: <code>.env.example</code> (application boots cleanly with <code>.env</code> absent)</span>
+      <span>Configuration contract: .env.example (application boots cleanly with .env absent)</span>
       <span>Zero hidden cloud dependencies</span>
     </div>
   </section>
 
-  <!-- SLIDE 10: LAUNCH STRATEGY (WARM OFF-WHITE) -->
-  <section class="slide s-light">
+  <!-- SLIDE 10: LAUNCH STRATEGY -->
+  <section class="slide">
     <div class="topbar">
-      <span class="brand">RAASTAVAANI</span>
-      <span>FOCUSED LAUNCH STRATEGY · 10 / 12</span>
+      <span>RAASTAVAANI</span>
+      <span class="sec-meta">Focused Launch Plan · Slide 10 / 12</span>
     </div>
-    <h2>Start narrow at Hyderabad's NH-44 hubs before expanding across corridors</h2>
-    <div class="col-3-eq" style="border-top: 1px solid var(--border-light); padding-top: 14px;">
-      <div style="border-right:1px solid var(--border-light); padding-right:16px;">
-        <h3>Phase 1 · Hyderabad Pilot</h3>
-        <p style="font-size:10.5pt; font-weight:700; margin-bottom:6px;">Balanagar &amp; Auto Nagar · NH-44</p>
-        <p style="font-size:10.5pt; color:var(--muted-on-light);">Supervised 60-day pilot with 50 small fleet owners (~150 trucks) running Hyderabad–Nizamabad–Nagpur. Benchmark ASR accuracy inside real 75–85 dB truck cabs.</p>
+    <h2>Start narrow at Hyderabad's NH-44 hubs before expanding across regional corridors</h2>
+    <div class="col-3-eq" style="border-top: 1pt solid var(--rule-strong); padding-top: 12px;">
+      <div style="border-right:0.75pt solid var(--rule); padding-right:16px;">
+        <h3 style="border:none; padding:0;">Phase 1 · Hyderabad Pilot</h3>
+        <p style="font-size:10.5pt; font-weight:700; margin-bottom:5px;">Balanagar &amp; Auto Nagar · NH-44</p>
+        <p style="font-size:10.5pt;">Supervised 60-day pilot with 50 small fleet owners (~150 trucks) running Hyderabad–Nizamabad–Nagpur. Benchmark ASR accuracy inside real 75–85 dB truck cabs.</p>
       </div>
-      <div style="border-right:1px solid var(--border-light); padding-right:16px;">
-        <h3>Phase 2 · Regional Fleets</h3>
-        <p style="font-size:10.5pt; font-weight:700; margin-bottom:6px;">Telangana, AP &amp; Maharashtra</p>
-        <p style="font-size:10.5pt; color:var(--muted-on-light);">Onboard regional 5–20 truck operators using the Fleet Dashboard. Expand dialect handling (Dakhni, Marathi) and add authorized GSP sandbox testing.</p>
+      <div style="border-right:0.75pt solid var(--rule); padding-right:16px;">
+        <h3 style="border:none; padding:0;">Phase 2 · Regional Fleets</h3>
+        <p style="font-size:10.5pt; font-weight:700; margin-bottom:5px;">Telangana, AP &amp; Maharashtra</p>
+        <p style="font-size:10.5pt;">Onboard regional 5–20 truck operators using the Fleet Dashboard. Expand dialect handling (Dakhni, Marathi) and begin authorized GSP sandbox testing.</p>
       </div>
       <div>
-        <h3>Phase 3 · National Ecosystem</h3>
-        <p style="font-size:10.5pt; font-weight:700; margin-bottom:6px;">NH-48, NH-44 &amp; NH-16 Corridors</p>
-        <p style="font-size:10.5pt; color:var(--muted-on-light);">Scale voice-first compliance workflows across major interstate freight corridors through transporter networks and fleet software partners.</p>
+        <h3 style="border:none; padding:0;">Phase 3 · National Ecosystem</h3>
+        <p style="font-size:10.5pt; font-weight:700; margin-bottom:5px;">NH-48, NH-44 &amp; NH-16 Corridors</p>
+        <p style="font-size:10.5pt;">Scale voice-first compliance workflows across major interstate freight corridors through transporter networks and fleet software partners.</p>
       </div>
     </div>
-    <div style="border-top: 1px solid var(--border-light); padding-top: 14px;">
-      <h3>Operator Acquisition Channels &amp; Pilot Validation Targets (Hypotheses)</h3>
+    <div style="border-top: 0.75pt solid var(--rule); padding-top: 12px;">
+      <h3>Operator Acquisition Channels &amp; Pilot Hypotheses</h3>
       <div class="col-2-eq" style="margin-top: 6px;">
         <ul>
-          <li><strong>Direct hub outreach:</strong> Transport associations and 1–5 truck owners at Balanagar &amp; Auto Nagar.</li>
+          <li><strong>Direct hub outreach:</strong> Transport associations and 1–5 truck owners at Balanagar and Auto Nagar.</li>
           <li><strong>Compliance multipliers:</strong> Local GST practitioners, transport clerks, and freight brokers.</li>
         </ul>
         <ul>
-          <li><strong>Target intake speed:</strong> Voice intake to confirmed record in &lt;2 minutes (to validate in pilot).</li>
-          <li><strong>Target plate accuracy:</strong> &gt;95% verified accuracy after driver read-back confirmation.</li>
+          <li><strong>Target intake speed:</strong> Voice intake to confirmed record in under 2 minutes (to validate in pilot).</li>
+          <li><strong>Target plate accuracy:</strong> Greater than 95% verified accuracy after driver read-back confirmation.</li>
         </ul>
       </div>
     </div>
     <div class="foot">
-      <span>Status: All pilot enrollment and KPI figures are explicit hypotheses to validate post-hackathon</span>
+      <span>Status: Pilot enrollment and KPI targets are hypotheses to validate post-hackathon</span>
       <span>Disciplined corridor-first rollout</span>
     </div>
   </section>
 
-  <!-- SLIDE 11: EXPANSION OPPORTUNITY (DARK) -->
-  <section class="slide s-dark">
+  <!-- SLIDE 11: BUSINESS MODEL & EXPANSION -->
+  <section class="slide">
     <div class="topbar">
-      <span class="brand">RAASTAVAANI</span>
-      <span>BUSINESS MODEL &amp; FUTURE EXPANSION · 11 / 12</span>
+      <span>RAASTAVAANI</span>
+      <span class="sec-meta">Business Model &amp; Future Expansion · Slide 11 / 12</span>
     </div>
-    <h2>B2B SaaS economics with a clear boundary between Round 2 and future integrations</h2>
-    <div class="col-2-eq" style="border-top: 1px solid var(--border-dark); padding-top: 16px;">
+    <h2>B2B SaaS path with a clear boundary between Round 2 and future integrations</h2>
+    <div class="col-2-eq">
       <div>
         <h3>Potential Future Business Model</h3>
         <ul>
-          <li><strong>B2B SaaS for Fleet Operators:</strong> Affordable per-truck monthly subscription paid by fleet owners—zero cost to drivers.</li>
-          <li><strong>Clear Value Anchor:</strong> Avoiding even one preventable Section 129 detention or multi-day truck halt pays for years of software access.</li>
-          <li><strong>Capital-Efficient Stack:</strong> Modular Python/SQLite core paired with Digital India BHASHINI infrastructure keeps per-session voice cost low.</li>
+          <li><strong>B2B SaaS for Fleet Operators:</strong> Affordable per-truck monthly subscription paid by fleet owners—zero out-of-pocket cost to drivers.</li>
+          <li><strong>Clear ROI Hypothesis:</strong> Preventing even one avoidable Section 129 detention or multi-day truck halt outweighs annual software cost.</li>
+          <li><strong>Capital-Efficient Architecture:</strong> Modular Python/SQLite core paired with Digital India BHASHINI infrastructure keeps per-session cost low.</li>
         </ul>
       </div>
-      <div style="border-left: 1px solid var(--border-dark); padding-left: 22px;">
-        <h3 style="color: var(--amber-bright);">Future Capabilities (Not Yet Implemented)</h3>
+      <div>
+        <h3>Future Capabilities (Not Yet Implemented)</h3>
         <ul>
           <li><strong>Authorized GSTN / GSP Integration:</strong> Live Part-B updates and validity extensions via licensed GST Suvidha Providers.</li>
-          <li><strong>WhatsApp &amp; PSTN Telephony:</strong> Automated phone calls and voice notes for 2G highway stretches.</li>
-          <li><strong>GPS &amp; FASTag Proof:</strong> Automated location/toll corroboration attached to breakdown records.</li>
-          <li><strong>Ecosystem Links:</strong> Fleet Management Systems, roadside assistance partners, and transporter networks.</li>
+          <li><strong>WhatsApp &amp; PSTN Telephony:</strong> Automated voice calls and voice notes for low-bandwidth 2G highway stretches.</li>
+          <li><strong>GPS &amp; FASTag Corroboration:</strong> Automated location and toll timestamps attached as breakdown proof.</li>
+          <li><strong>Ecosystem Integrations:</strong> Fleet Management Systems, roadside assistance partners, and transporter networks.</li>
         </ul>
       </div>
     </div>
-    <div class="notice-amber">
-      <strong>Factual Integrity:</strong> Everything in the right column is a <strong>future roadmap capability</strong> requiring external partner or regulatory authorization—none of those integrations are claimed as active in Round 2.
+    <div class="notice-box">
+      <strong>Factual Boundary:</strong> All integrations in the right column are <strong>future roadmap items</strong> requiring external partner or regulatory authorization and are not implemented in the Round 2 repository.
     </div>
     <div class="foot">
-      <span>Voice layer for India's road logistics economy—starting from one reliable workflow</span>
+      <span>Building a voice layer for India's road logistics economy—starting from one reliable workflow</span>
       <span>Future Expansion Scope</span>
     </div>
   </section>
 
-  <!-- SLIDE 12: STRONG CLOSING STATEMENT (DARK) -->
-  <section class="slide s-dark">
+  <!-- SLIDE 12: CLOSING STATEMENT -->
+  <section class="slide">
     <div class="topbar">
-      <span class="brand">RAASTAVAANI</span>
-      <span>WHY RAASTAVAANI · 12 / 12</span>
+      <span>RAASTAVAANI</span>
+      <span class="sec-meta">Why RaastaVaani · Slide 12 / 12</span>
     </div>
-    <div style="flex:1; display:flex; flex-direction:column; justify-content:center; gap:26px;">
-      <p style="font-size:10.5pt; font-weight:700; letter-spacing:0.12em; color:var(--teal-bright); text-transform:uppercase;">
+    <div style="flex:1; display:flex; flex-direction:column; justify-content:center; gap:24px;">
+      <p style="font-size:10.5pt; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:var(--muted);">
         Closing Thesis
       </p>
-      <h1 style="font-size:38pt; max-width:92%;">India doesn't need another form.<br>It needs a simpler way to complete the workflow.</h1>
-      <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap: 18px 24px; border-top: 1px solid var(--border-dark); border-bottom: 1px solid var(--border-dark); padding: 20px 0;">
+      <h1 style="font-size:36pt; max-width:92%;">India doesn't need another form.<br>It needs a simpler way to complete the workflow.</h1>
+      <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap: 18px 24px; border-top: 1pt solid var(--rule-strong); border-bottom: 1pt solid var(--rule-strong); padding: 18px 0;">
         <div>
-          <h3>3 Languages</h3>
-          <p style="font-size:10.5pt; color:var(--muted-on-dark);">Hindi, Telugu, and English verified end-to-end across UI, NLU, SQLite, and PDF.</p>
+          <h3 style="border:none; padding:0;">3 Languages</h3>
+          <p style="font-size:10.5pt;">Hindi, Telugu, and English verified end-to-end across UI, NLU, SQLite, and PDF.</p>
         </div>
         <div>
-          <h3>1 Focused Workflow</h3>
-          <p style="font-size:10.5pt; color:var(--muted-on-dark);">Complete highway breakdown flow from voice intake to audit-backed report.</p>
+          <h3 style="border:none; padding:0;">1 Focused Workflow</h3>
+          <p style="font-size:10.5pt;">Complete highway breakdown intake to audit-backed report without bloated mockups.</p>
         </div>
         <div>
-          <h3>Voice-First UX</h3>
-          <p style="font-size:10.5pt; color:var(--muted-on-dark);">8 explicit voice interaction states engineered for real highway operators.</p>
+          <h3 style="border:none; padding:0;">Voice-First UX</h3>
+          <p style="font-size:10.5pt;">8 explicit voice interaction states engineered for real highway operators.</p>
         </div>
         <div>
-          <h3>Human-Confirmed</h3>
-          <p style="font-size:10.5pt; color:var(--muted-on-dark);">Deterministic validation + mandatory confirmation + idempotent execution.</p>
+          <h3 style="border:none; padding:0;">Human-Confirmed</h3>
+          <p style="font-size:10.5pt;">Deterministic validation, mandatory confirmation, and idempotent execution.</p>
         </div>
         <div>
-          <h3>Provider-Independent</h3>
-          <p style="font-size:10.5pt; color:var(--muted-on-dark);">BHASHINI primary with Browser fallback and zero-key reproducible Demo Mode.</p>
+          <h3 style="border:none; padding:0;">Provider-Independent</h3>
+          <p style="font-size:10.5pt;">BHASHINI primary with Browser fallback and zero-key reproducible Demo Mode.</p>
         </div>
         <div>
-          <h3>Built for Real Operators</h3>
-          <p style="font-size:10.5pt; color:var(--text-on-dark);">Dockerized codebase, CI workflow, and 21/21 passing automated tests.</p>
+          <h3 style="border:none; padding:0;">Built for Real Operators</h3>
+          <p style="font-size:10.5pt;">Dockerized codebase, GitHub CI workflow, and 21/21 passing automated tests.</p>
         </div>
       </div>
     </div>
