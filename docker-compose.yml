@@ -1,0 +1,41 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: raastavaani-backend
+    ports:
+      - "8000:8000"
+    environment:
+      VOICE_PROVIDER: ${VOICE_PROVIDER:-auto}
+      BHASHINI_API_KEY: ${BHASHINI_API_KEY:-}
+      BHASHINI_USER_ID: ${BHASHINI_USER_ID:-}
+      BHASHINI_BASE_URL: ${BHASHINI_BASE_URL:-}
+      ENABLE_BROWSER_FALLBACK: ${ENABLE_BROWSER_FALLBACK:-true}
+      ENABLE_DEMO_MODE: ${ENABLE_DEMO_MODE:-true}
+      DATABASE_URL: sqlite:////app/data/raastavaani.db
+      REPORTS_DIR: /app/data/reports
+    volumes:
+      - raastavaani_sqlite_data:/app/data
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: raastavaani-frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  raastavaani_sqlite_data:

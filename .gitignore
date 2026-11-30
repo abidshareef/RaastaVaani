@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+npm-debug.log*
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Local SQLite & generated reports
+backend/data/*.db
+backend/data/*.db-journal
+backend/data/reports/*.pdf
+*.sqlite3
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/
